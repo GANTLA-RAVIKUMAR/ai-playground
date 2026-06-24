@@ -8,21 +8,32 @@ export default function ChatArea() {
   const [response, setResponse] = useState("");
 
   const generateResponse = () => {
+    if (loading) return;
+
     setLoading(true);
+    setResponse("");
 
     setTimeout(() => {
       setResponse(
-        "Artificial Intelligence is transforming industries and improving productivity."
+        "Artificial intelligence is reshaping workflows with smarter content generation, faster team collaboration, and more consistent creativity."
       );
       setLoading(false);
     }, 2000);
   };
 
-  const copyResponse = () => {
-    navigator.clipboard.writeText(response);
+  const copyResponse = async () => {
+    if (!response) return;
+
+    try {
+      await navigator.clipboard.writeText(response);
+    } catch {
+      // Optional: ignore clipboard failures in demo mode.
+    }
   };
 
   const downloadJSON = () => {
+    if (!response) return;
+
     const blob = new Blob([JSON.stringify({ response }, null, 2)], {
       type: "application/json"
     });
@@ -40,33 +51,43 @@ export default function ChatArea() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       className="bg-white rounded-xl border p-6"
-      aria-label="Chat Area"
+      aria-label="Chat area"
+      aria-busy={loading}
     >
-      <div className="flex gap-3 mb-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center mb-4">
         <button
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition"
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
           onClick={generateResponse}
+          disabled={loading}
         >
-          Generate
+          {loading ? "Generating..." : "Generate"}
         </button>
 
         <button
-          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition"
+          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
           onClick={copyResponse}
+          disabled={!response || loading}
         >
           Copy
         </button>
 
         <button
-          className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition"
+          className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
           onClick={downloadJSON}
+          disabled={!response || loading}
         >
           Download JSON
         </button>
       </div>
 
-      <div className="border rounded-lg p-6 min-h-[300px]">
-        {loading ? <div>Generating response...</div> : response}
+      <div className="border rounded-lg p-6 min-h-[240px] bg-gray-50 dark:bg-gray-900 text-sm text-gray-700 dark:text-gray-300">
+        {loading ? (
+          <div className="text-gray-500">Generating response...</div>
+        ) : response ? (
+          <p>{response}</p>
+        ) : (
+          <p className="text-gray-500">Your AI output will appear here after generation.</p>
+        )}
       </div>
     </motion.div>
   );
