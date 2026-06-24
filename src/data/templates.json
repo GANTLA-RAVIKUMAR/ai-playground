@@ -1,0 +1,17 @@
+[
+  {
+    "id":1,
+    "name":"Blog Writer",
+    "prompt":"Write a detailed blog article."
+  },
+  {
+    "id":2,
+    "name":"Email Generator",
+    "prompt":"Generate a professional email."
+  },
+  {
+    "id":3,
+    "name":"Summarizer",
+    "prompt":"Summarize the following content."
+  }
+]
