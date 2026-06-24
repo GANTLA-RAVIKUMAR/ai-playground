@@ -50,13 +50,13 @@ export default function ChatArea() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="bg-white rounded-xl border p-6"
+      className="w-full rounded-3xl border bg-white shadow-xl p-6"
       aria-label="Chat area"
       aria-busy={loading}
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center mb-4">
+      <div className="flex flex-col gap-3 sm:flex-row justify-between gap-4 mb-4">
         <button
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
           onClick={generateResponse}
           disabled={loading}
         >
@@ -64,7 +64,7 @@ export default function ChatArea() {
         </button>
 
         <button
-          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full sm:w-auto bg-green-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
           onClick={copyResponse}
           disabled={!response || loading}
         >
@@ -72,7 +72,7 @@ export default function ChatArea() {
         </button>
 
         <button
-          className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full sm:w-auto bg-purple-600 text-white px-4 py-2 rounded-lg hover:scale-105 transition disabled:cursor-not-allowed disabled:opacity-50"
           onClick={downloadJSON}
           disabled={!response || loading}
         >
@@ -80,7 +80,7 @@ export default function ChatArea() {
         </button>
       </div>
 
-      <div className="border rounded-lg p-6 min-h-[240px] bg-gray-50 dark:bg-gray-900 text-sm text-gray-700 dark:text-gray-300">
+      <div className="border rounded-lg p-6 min-h-fit bg-gray-50 dark:bg-gray-900 text-sm text-gray-700 dark:text-gray-300">
         {loading ? (
           <div className="text-gray-500">Generating response...</div>
         ) : response ? (

@@ -35,10 +35,10 @@ export default function PromptEditor() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="bg-white rounded-xl border p-6"
+      className="w-full rounded-3xl border bg-white shadow-xl p-6"
       aria-label="Prompt editor"
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-4">
+      <div className="flex flex-col sm:flex-row justify-between gap-4 mb-4">
         <h2 className="text-2xl font-bold">Prompt Editor</h2>
 
         <select
@@ -60,7 +60,7 @@ export default function PromptEditor() {
         value={prompt}
         onChange={(event) => setPrompt(event.target.value)}
         rows={10}
-        className="border rounded-lg p-4 w-full focus:ring-2 focus:ring-blue-500"
+        className="w-full border rounded-lg p-4 focus:ring-2 focus:ring-blue-500 min-h-fit"
         placeholder="Start with a sample template or enter your own prompt."
         aria-label="Prompt editor textarea"
       />

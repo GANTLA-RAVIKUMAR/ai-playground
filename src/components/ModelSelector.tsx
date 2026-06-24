@@ -22,20 +22,20 @@ export default function ModelSelector() {
 
   if (loading)
     return (
-      <div className="bg-white rounded-xl border p-6">
+      <div className="w-full rounded-3xl border bg-white shadow-xl p-6">
         Loading models...
       </div>
     );
 
   if (error)
     return (
-      <div className="bg-white rounded-xl border p-6 text-red-500">
+      <div className="w-full rounded-3xl border bg-white shadow-xl p-6 text-red-500">
         {error}
       </div>
     );
 
   return (
-    <div className="bg-white rounded-xl border p-6" aria-label="Model Selector">
+    <div className="w-full rounded-3xl border bg-white shadow-xl p-6" aria-label="Model Selector">
       <h2 className="text-2xl font-bold mb-4">Model Selector</h2>
 
       <select

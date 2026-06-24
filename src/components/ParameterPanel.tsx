@@ -12,7 +12,7 @@ export default function ParameterPanel() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="bg-white rounded-xl border p-6"
+      className="w-full rounded-3xl border bg-white shadow-xl p-6"
       aria-label="Parameter panel"
     >
       <h3 className="font-semibold text-sm mb-4">Parameters</h3>
