@@ -12,16 +12,16 @@ export default function ParameterPanel() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="w-full rounded-3xl border bg-white shadow-xl p-6"
+      className="w-full rounded-3xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800 shadow-xl p-6 text-slate-900 dark:text-slate-100"
       aria-label="Parameter panel"
     >
-      <h3 className="font-semibold text-sm mb-4">Parameters</h3>
+      <h3 className="font-semibold text-sm mb-4 text-slate-900 dark:text-slate-100">Parameters</h3>
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <label className="text-sm flex items-center justify-between">
+          <label className="text-sm flex items-center justify-between text-slate-700 dark:text-slate-300">
             <span>Temperature</span>
-            <span className="text-xs text-gray-500">{temperature.toFixed(1)}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">{temperature.toFixed(1)}</span>
           </label>
           <input
             type="range"
@@ -36,9 +36,9 @@ export default function ParameterPanel() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="text-sm flex items-center justify-between">
+          <label className="text-sm flex items-center justify-between text-slate-700 dark:text-slate-300">
             <span>Max Tokens</span>
-            <span className="text-xs text-gray-500">{maxTokens}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">{maxTokens}</span>
           </label>
           <input
             type="number"
@@ -46,7 +46,7 @@ export default function ParameterPanel() {
             max="4000"
             value={maxTokens}
             onChange={(event) => setMaxTokens(Number(event.target.value))}
-            className="px-3 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-2 bg-white text-slate-900 border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white dark:border-slate-600"
             aria-label="Max tokens"
           />
         </div>

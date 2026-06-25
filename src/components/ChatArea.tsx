@@ -50,7 +50,7 @@ export default function ChatArea() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="w-full rounded-3xl border bg-white shadow-xl p-6"
+      className="w-full rounded-3xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800 shadow-xl p-6 text-slate-900 dark:text-slate-100"
       aria-label="Chat area"
       aria-busy={loading}
     >
@@ -80,13 +80,13 @@ export default function ChatArea() {
         </button>
       </div>
 
-      <div className="border rounded-lg p-6 min-h-fit bg-gray-50 dark:bg-gray-900 text-sm text-gray-700 dark:text-gray-300">
+      <div className="border rounded-lg p-6 min-h-fit bg-slate-50 dark:bg-slate-700 border-slate-200 text-sm text-slate-700 dark:border-slate-600 dark:text-slate-300">
         {loading ? (
-          <div className="text-gray-500">Generating response...</div>
+          <div className="text-slate-500 dark:text-slate-400">Generating response...</div>
         ) : response ? (
           <p>{response}</p>
         ) : (
-          <p className="text-gray-500">Your AI output will appear here after generation.</p>
+          <p className="text-slate-500 dark:text-slate-400">Your AI output will appear here after generation.</p>
         )}
       </div>
     </motion.div>

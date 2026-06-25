@@ -28,7 +28,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="bg-gray-200 px-4 py-2 rounded-xl hover:scale-105 transition"
+      className="bg-slate-200 px-4 py-2 rounded-xl text-slate-900 hover:scale-105 transition dark:bg-slate-700 dark:text-slate-100"
       aria-label="Toggle theme"
     >
       {dark ? "☀️" : "🌙"}
